@@ -2,4 +2,5 @@ numpy
 pandas
 scikit-learn
 matplotlib
-joblib
+joblib==1.6.0
+sentence-transformers==6.3.0
