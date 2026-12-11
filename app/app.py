@@ -16,8 +16,8 @@ MODELS = {
     "TF-IDF + SVM (lightweight)": ROOT / "models" / "tfidf_svm.joblib",
 }
 MODEL_INFO = {
-    "Embeddings + SVM (best on unseen attacks)": "Test set: catches about 80% of attacks and flags 16% of clean emails.",
-    "TF-IDF + SVM (lightweight)": "Test set: catches about 64% of attacks and flags 20% of clean emails.",
+    "Embeddings + SVM (best on unseen attacks)": "Test set, average of 3 seeds: catches about 79% of attacks and flags about 13% of clean emails.",
+    "TF-IDF + SVM (lightweight)": "Test set, average of 3 seeds: catches about 64% of attacks and flags about 19% of clean emails.",
 }
 EXAMPLES = {
     "(write or paste your own)": "",
@@ -109,9 +109,9 @@ st.markdown("".join([
 
 st.markdown('<div class="sec">Results at a glance</div>', unsafe_allow_html=True)
 st.markdown('<div class="grid3">' + "".join([
-    card("stat", '<div class="num">80%</div><div class="lbl">of unseen attacks caught (test set, Embeddings + SVM)</div>', 0.0),
-    card("stat", '<div class="num">16%</div><div class="lbl">of clean emails wrongly flagged (8 of 50). A known weak point.</div>', 0.1),
-    card("stat", '<div class="num">6 models</div><div class="lbl">compared with 2 simple baselines over 3 seeds</div>', 0.2),
+    card("stat", '<div class="num">79%</div><div class="lbl">of unseen attacks caught (test set, Embeddings + SVM, average of 3 seeds)</div>', 0.0),
+    card("stat", '<div class="num">13%</div><div class="lbl">of the 50 clean test emails wrongly flagged (average of 3 seeds). A known weak point.</div>', 0.1),
+    card("stat", '<div class="num">6 models</div><div class="lbl">compared with 2 simple baselines, averaged over 3 seeds</div>', 0.2),
 ]) + '</div>', unsafe_allow_html=True)
 
 st.markdown('<div class="sec">How it works</div>', unsafe_allow_html=True)
