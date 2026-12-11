@@ -4,3 +4,4 @@ scikit-learn
 matplotlib
 joblib==1.6.0
 sentence-transformers==6.3.0
+streamlit==1.68.0
