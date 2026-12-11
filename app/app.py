@@ -28,6 +28,12 @@ EXAMPLES = {
 }
 MAX_CHARS = 20000
 
+import importlib.util
+
+LITE = importlib.util.find_spec("sentence_transformers") is None
+if LITE:
+    MODELS.pop("Embeddings + SVM (best on unseen attacks)", None)
+
 st.set_page_config(page_title="PromptShield", page_icon=":shield:", layout="wide",
                    initial_sidebar_state="collapsed")
 
@@ -152,6 +158,8 @@ with col1:
 with col2:
     choice = st.selectbox("Load an example", list(EXAMPLES))
 st.markdown('<div class="note">%s</div>' % MODEL_INFO[model_name], unsafe_allow_html=True)
+if LITE:
+    st.caption("Online demo runs the lightweight TF-IDF model. The embeddings model (best on unseen attacks) needs PyTorch and runs locally.")
 text = st.text_area("Email text", value=EXAMPLES[choice], height=200)
 uploaded = st.file_uploader("...or upload a .txt file", type=["txt"])
 if uploaded is not None:
